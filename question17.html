@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Factorial Calculator</title>
+</head>
+<body>
+  <h2>Factorial Calculator (Using For Loop)</h2>
+
+  <!-- Input field for number -->
+  <label for="num">Enter a number:</label>
+  <input type="number" id="num" min="0">
+  <button onclick="calculateFactorial()">Calculate</button>
+
+  <!-- Output area -->
+  <div id="output"></div>
+
+  <script>
+    function calculateFactorial() {
+      let n = document.getElementById("num").value;
+      n = parseInt(n);
+
+      if (isNaN(n) || n < 0) {
+        document.getElementById("output").innerHTML = "Please enter a non-negative integer.";
+        return;
+      }
+
+      let factorial = 1;
+
+      // for loop to calculate factorial
+      for (let i = 1; i <= n; i++) {
+        factorial *= i;
+      }
+
+      // display result
+      document.getElementById("output").innerHTML = 
+        "Factorial of " + n + " is: " + factorial;
+    }
+  </script>
+</body>
+</html>

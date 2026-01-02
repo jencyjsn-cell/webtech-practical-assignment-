@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <title>Time-Based Greeting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    h2 {
+      color: #333;
+    }
+    .greeting {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome!</h2>
+    <div class="greeting" id="greeting"></div>
+  </div>
+
+  <script>
+    function greetUser() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greetingMessage;
+
+      if (hour < 12) {
+        greetingMessage = "Good Morning ";
+      } else if (hour < 18) {
+        greetingMessage = "Good Afternoon ";
+      } else {
+        greetingMessage = "Good Evening ";
+      }
+
+      document.getElementById("greeting").textContent = greetingMessage;
+    }
+
+    // Run greeting when page loads
+    greetUser();
+  </script>
+</body>
+</html>

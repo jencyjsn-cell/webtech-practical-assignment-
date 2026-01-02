@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Armstrong Numbers (3 Digits)</title>
+</head>
+<body>
+  <h2>Armstrong Numbers (100–999)</h2>
+  <button onclick="findArmstrong()">Find Armstrong Numbers</button>
+  <div id="output"></div>
+
+  <script>
+    function findArmstrong() {
+      let result = "";
+
+      // Loop through all 3-digit numbers
+      for (let num = 100; num <= 999; num++) {
+        let digits = num.toString().split(""); // split into array of digits
+        let sum = 0;
+
+        // Calculate sum of cubes of digits
+        for (let i = 0; i < digits.length; i++) {
+          sum += Math.pow(parseInt(digits[i]), 3);
+        }
+
+        // Check Armstrong condition
+        if (sum === num) {
+          result += num + "<br>";
+        }
+      }
+
+      // Display Armstrong numbers
+      document.getElementById("output").innerHTML = 
+        "Armstrong numbers between 100 and 999 are:<br>" + result;
+    }
+  </script>
+</body>
+</html>

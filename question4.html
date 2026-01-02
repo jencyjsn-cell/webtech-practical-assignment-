@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html >
+<head>
+  <title>Day Finder (Switch Statement)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    h2 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #023e8a;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Day Finder</h2>
+    <input type="number" id="dayInput" placeholder="Enter number (1-7)">
+    <br>
+    <button onclick="findDay()">Find Day</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function findDay() {
+      const dayNum = document.getElementById("dayInput").value;
+      const resultDiv = document.getElementById("result");
+
+      if (dayNum === "") {
+        resultDiv.textContent = "⚠️ Please enter a number!";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      let dayName = "";
+
+      switch (parseInt(dayNum)) {
+        case 1:
+          dayName = "Monday";
+          break;
+        case 2:
+          dayName = "Tuesday";
+          break;
+        case 3:
+          dayName = "Wednesday";
+          break;
+        case 4:
+          dayName = "Thursday";
+          break;
+        case 5:
+          dayName = "Friday";
+          break;
+        case 6:
+          dayName = "Saturday";
+          break;
+        case 7:
+          dayName = "Sunday";
+          break;
+        default:
+          dayName = " Invalid input! Enter a number between 1 and 7.";
+      }
+
+      resultDiv.textContent = dayName;
+      resultDiv.style.color = "#0077b6";
+    }
+  </script>
+</body>
+</html>

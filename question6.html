@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ticket Price Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    h2 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e63946;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Ticket Price Calculator</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <br>
+    <button onclick="calculatePrice()">Calculate Price</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculatePrice() {
+      const age = document.getElementById("ageInput").value;
+      const resultDiv = document.getElementById("result");
+
+      if (age === "") {
+        resultDiv.textContent = " Please enter your age!";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      const numAge = parseInt(age);
+      let price;
+
+      if (numAge < 12) {
+        price = 5;
+      } else if (numAge < 18) {
+        price = 10;
+      } else if (numAge < 60) {
+        price = 20;
+      } else {
+        price = 15;
+      }
+
+      resultDiv.textContent = "Ticket Price: $" + price;
+      resultDiv.style.color = "#ff6f61";
+    }
+  </script>
+</body>
+</html>

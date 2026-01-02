@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number Guessing Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 340px;
+    }
+    h2 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e63946;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Number Guessing Game</h2>
+    <p>Guess the secret number between 1 and 100</p>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <br>
+    <button onclick="checkGuess()">Check Guess</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // Secret number (you can change or randomize it)
+    const secretNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+      const guess = document.getElementById("guessInput").value;
+      const resultDiv = document.getElementById("result");
+
+      if (guess === "") {
+        resultDiv.textContent = "please enter a guess!";
+        resultDiv.style.color = "red";
+        return;
+      }
+
+      const numGuess = parseInt(guess);
+
+      if (numGuess === secretNumber) {
+        resultDiv.textContent = " Correct! The secret number was " + secretNumber;
+        resultDiv.style.color = "green";
+      } else if (numGuess > secretNumber) {
+        resultDiv.textContent = "Too High! Try a smaller number.";
+        resultDiv.style.color = "blue";
+      } else {
+        resultDiv.textContent = "Too Low! Try a larger number.";
+        resultDiv.style.color = "orange";
+      }
+    }
+  </script>
+</body>
+</html>

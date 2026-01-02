@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Array Iteration Example</title>
+</head>
+<body>
+  <h2>Iterate Over Array of Strings</h2>
+  <button onclick="printArray()">Show Strings</button>
+  <div id="output"></div>
+
+  <script>
+    function printArray() {
+      // Define an array of strings
+      let fruits = ["Apple", "Banana", "Cherry", "Mango", "Orange"];
+      let result = "";
+
+      // Iterate using for loop
+      for (let i = 0; i < fruits.length; i++) {
+        result += fruits[i] + "<br>";
+      }
+
+      // Display result on the webpage
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

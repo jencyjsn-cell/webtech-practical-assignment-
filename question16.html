@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sum of Numbers (While Loop)</title>
+</head>
+<body>
+  <h2>Sum of Numbers from 1 to 100</h2>
+  <button onclick="calculateSum()">Calculate Sum</button>
+  <div id="output"></div>
+
+  <script>
+    function calculateSum() {
+      let i = 1;
+      let sum = 0;
+
+      // while loop to add numbers from 1 to 100
+      while (i <= 100) {
+        sum += i;
+        i++;
+      }
+
+      // display result
+      document.getElementById("output").innerHTML = 
+        "The sum of numbers from 1 to 100 is: " + sum;
+    }
+  </script>
+</body>
+</html>

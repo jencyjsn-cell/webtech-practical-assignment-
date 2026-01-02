@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Object Properties Iteration</title>
+</head>
+<body>
+  <h2>Iterate Over Object Properties</h2>
+  <button onclick="printObject()">Show Object Properties</button>
+  <div id="output"></div>
+
+  <script>
+    function printObject() {
+      // Define an object
+      let person = {
+        name: "Jency",
+        age: 18,
+        city: "India",
+        occupation: "Engineer"
+      };
+
+      let result = "";
+
+      // Iterate using for...in loop
+      for (let key in person) {
+        if (person.hasOwnProperty(key)) {
+          result += key + ": " + person[key] + "<br>";
+        }
+      }
+
+      // Display result
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

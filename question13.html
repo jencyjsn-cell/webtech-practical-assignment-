@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sort Three Numbers</title>
+</head>
+<body>
+  <h2>Sort Three Numbers</h2>
+  <button onclick="sortNumbers()">Click to Sort</button>
+
+  <script>
+    function sortNumbers() {
+      // Example numbers
+      let a = 25;
+      let b = 10;
+      let c = 15;
+      let x, y, z;
+
+      // Sorting using conditional statements
+      if (a <= b && a <= c) {
+        x = a;
+        if (b <= c) {
+          y = b;
+          z = c;
+        } else {
+          y = c;
+          z = b;
+        }
+      } else if (b <= a && b <= c) {
+        x = b;
+        if (a <= c) {
+          y = a;
+          z = c;
+        } else {
+          y = c;
+          z = a;
+        }
+      } else {
+        x = c;
+        if (a <= b) {
+          y = a;
+          z = b;
+        } else {
+          y = b;
+          z = a;
+        }
+      }
+
+      // Display result
+      alert("Sorted order: " + x + ", " + y + ", " + z);
+    }
+  </script>
+</body>
+</html>
